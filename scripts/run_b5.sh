@@ -12,4 +12,4 @@ for rep in $(seq 1 "${REPEATS:-3}"); do
   done
 done
 echo "=== B5 summary"
-bash -c "source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tests/B5.py --summary"
+bash -c "source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tests/B5.py --summary"

@@ -22,7 +22,7 @@ tmux new-window -t sim -n cpu \
 SCRIPT="$REPO/drone_sim/tests/${ID//./_}.py"
 RC=0
 if [ -f "$SCRIPT" ]; then
-  bash -c "source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; timeout $TMO python3 $SCRIPT --out $OUT --world $WORLD" < /dev/null || RC=$?
+  bash -c "source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; timeout $TMO python3 $SCRIPT --out $OUT --world $WORLD" < /dev/null || RC=$?
   echo "procedure exit code $RC" | tee -a "$OUT/meta.txt"
 else
   echo "No automated procedure for $ID. Perform the manual steps, then press Enter."; read -r
@@ -30,7 +30,7 @@ fi
 tmux send-keys -t sim:rec C-c 2>/dev/null || true; sleep 3
 "$REPO/scripts/sim_down.sh"
 if [ -f "$REPO/drone_sim/tools/eval_run.py" ]; then
-  bash -c "source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tools/eval_run.py $OUT --world $WORLD" | tee "$OUT/report.txt"
+  bash -c "source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tools/eval_run.py $OUT --world $WORLD" | tee "$OUT/report.txt"
 fi
 echo "results: $OUT"
 exit $RC

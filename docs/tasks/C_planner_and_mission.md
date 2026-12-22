@@ -50,10 +50,11 @@ real time in C4. It referees: contacts (drone circle vs true walls), coverage, d
 `tests/c4_offline.py` couples the same stub, frontier search and mission brain with a grid planner that imitates
 Smac 2D, without ROS: this is how the brain's logic was developed (35 offline missions) before the ROS test.
 
-## Differences from the book (Humble)
+## Differences from the book
 
-* Nav2 Humble's ComputePathToPose returns no error code (205-208 arrived in a later Nav2): a failure is an aborted
-  goal; the reason is in `planner_server.log`.
+* Nav2's error codes (205-208) are used by C1 and written to the mission events (`plan_error`); the brain's decisions
+  do not depend on them yet: any refusal is "no path", as on Humble. The results in the table above are from Humble;
+  the Jazzy re-runs are in `JAZZY_NOTES.md`.
 * C1 gives each request an explicit start pose (`use_start: true`) instead of moving the static transform, so one
   planner instance serves all cases.
 * Clearance along a path is judged with a tolerance of one map cell (0.05 m), because the map is drawn in 5 cm cells.

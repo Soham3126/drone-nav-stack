@@ -33,7 +33,7 @@ def run(out, world):
     ok_all = True
     with Client() as cl:
         wait_for(lambda: cl.last() is not None, 120)
-        r = subprocess.run(['bash', '-c', 'source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; '
+        r = subprocess.run(['bash', '-c', 'source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; '
                             f'ros2 param set /bridge lookahead_m {LOOK}'], capture_output=True, text=True, timeout=60)
         lines.append(f'lookahead set: {r.stdout.strip() or r.stderr.strip()}')
         lines.append(f"WP_SPD read back: {set_param('WP_SPD', SPEED)}")

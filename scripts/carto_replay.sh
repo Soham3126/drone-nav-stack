@@ -22,8 +22,8 @@ grep -v '^procedure exit' "$RUN/meta.txt" > "$OUT/meta.txt"
 printf 'replay_of=%s\nreplay_name=%s\nreplay_override=%s\nreplay_rate=%s\n' "$(basename "$RUN")" "$NAME" "$OVR" "$RATE" >> "$OUT/meta.txt"
 WORLD=$(grep '^world=' "$RUN/meta.txt" | cut -d= -f2)
 
-set +u; source /opt/ros/humble/setup.bash; source "$HOME/drone_ws/install/setup.bash"
-export ROS_DOMAIN_ID=${DOMAIN:-77} ROS_LOCALHOST_ONLY=1
+set +u; source /opt/ros/jazzy/setup.bash; source "$HOME/drone_ws/install/setup.bash"
+export ROS_DOMAIN_ID=${DOMAIN:-77} ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 cd "$OUT"
 stop_pid() {   # SIGINT, then TERM, then KILL if it is still running
   for sig in INT TERM KILL; do

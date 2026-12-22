@@ -59,7 +59,8 @@ class FaultPlanner(Node):
                 self.save()
         if refuse:
             handle.abort()
-            return ComputePathToPose.Result()
+            return ComputePathToPose.Result(error_code=ComputePathToPose.Result.NO_VALID_PATH,
+                                            error_msg='refused by fault_planner')
         # pass it on to the real planner
         if not self.real.wait_for_server(timeout_sec=5.0):
             handle.abort()

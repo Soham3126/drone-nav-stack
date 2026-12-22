@@ -14,4 +14,4 @@ for i in $(seq 1 "$N"); do
   echo "### $ID $WORLD run $i of $N"
   "$REPO/scripts/run_test.sh" "$ID" "$WORLD" full "$TMO" || true
 done
-bash -c "source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tests/$ID.py --summary $N --world $WORLD" || true
+bash -c "source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tests/$ID.py --summary $N --world $WORLD" || true

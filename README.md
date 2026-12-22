@@ -2,7 +2,8 @@
 
 A GPS-free navigation stack for a small quadcopter that explores indoor mazes: it maps with a 2D LiDAR
 (Cartographer SLAM), flies on its own position through ArduPilot, and will plan routes and explore on its own.
-Built and tested in simulation first, following a team *Navigation Stack Guidebook*, on **Ubuntu 22.04 + ROS 2 Humble**,
+Built and tested in simulation first, following a team *Navigation Stack Guidebook*, on **Ubuntu 24.04 + ROS 2 Jazzy**
+(ported from Ubuntu 22.04 + Humble),
 **Gazebo Harmonic** and **ArduPilot Copter 4.7.2 SITL**.
 
 | Workstream | What it delivers | Status |
@@ -15,8 +16,10 @@ Start here:
 * [`docs/PROJECT_SUMMARY.md`](docs/PROJECT_SUMMARY.md): the whole project on one page
 * [`docs/tasks/`](docs/tasks): every test of workstreams A and B: what it checks, its files, how to run it, its result
 * [`results/INDEX.md`](results/INDEX.md): the final run of every test (reports and numbers)
-* [`HUMBLE_NOTES.md`](HUMBLE_NOTES.md): every difference from the guidebook, and why
-* [`setup/INSTALL.md`](setup/INSTALL.md): installing everything on a fresh computer
+* [`JAZZY_NOTES.md`](JAZZY_NOTES.md): what changed from the Humble version, and what has been re-tested on Jazzy
+* [`HUMBLE_NOTES.md`](HUMBLE_NOTES.md): every difference from the guidebook, and why (written on Humble; its machine
+  set-up table no longer applies)
+* [`setup/INSTALL.md`](setup/INSTALL.md): installing everything on a fresh computer; [`setup/INSTALL_PI5.md`](setup/INSTALL_PI5.md): on the Raspberry Pi 5
 
 ## Repository layout
 

@@ -7,8 +7,9 @@
 Two of the guidebook's three workstreams are done in simulation: the drone maps mazes with SLAM and flies on its
 own position through a tested bridge. Workstream C (route planner, frontier finder, mission brain) is next.
 
-Everything runs in simulation first, on Ubuntu 22.04 with ROS 2 Humble, Gazebo Harmonic and ArduPilot Copter 4.7.2
-(the book targets 24.04 + Jazzy; every difference is in [`HUMBLE_NOTES.md`](../HUMBLE_NOTES.md)).
+Everything runs in simulation first, on Ubuntu 24.04 with ROS 2 Jazzy (ported from 22.04 and Humble), Gazebo Harmonic and ArduPilot Copter 4.7.2
+(the port is described in [`JAZZY_NOTES.md`](../JAZZY_NOTES.md), other differences from the book in
+[`HUMBLE_NOTES.md`](../HUMBLE_NOTES.md)).
 
 | Workstream | What it delivers | Status |
 | --- | --- | --- |

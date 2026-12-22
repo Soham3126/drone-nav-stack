@@ -132,7 +132,7 @@ def bridge_actions(profile, mangle, gate=False, throttle=True):
         remap = [('/clock', '/clock_100hz')]
     except PackageNotFoundError:
         acts.append(LogInfo(msg='[sim.launch] no clock throttle (clock_throttle:=false, or topic_tools not installed: '
-                                'sudo apt install ros-humble-topic-tools): the bridge receives the full 1 kHz /clock'))
+                                'sudo apt install ros-jazzy-topic-tools): the bridge receives the full 1 kHz /clock'))
     acts.append(Node(package='drone_bridge', executable='bridge_node', name='bridge', output='screen',
                      parameters=[bp], remappings=remap))
     return acts

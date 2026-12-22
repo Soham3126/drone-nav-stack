@@ -25,8 +25,9 @@ cell (0.05 m) because the map itself is drawn in 5 cm cells; the start-in-inflat
 has left the wall's inflation. Paths on partial maps are judged against the walls the partial map shows (a planner
 cannot avoid a wall nobody has seen); their clearance to the true walls is reported next to it. Planning time p95 < 200 ms over the W8 cases.
 
-Humble note: Nav2 Humble's ComputePathToPose returns no error code (205-208 came in a later Nav2); a failure is
-an aborted goal, and the planner's reason is in planner_server.log.
+A failed plan is an aborted goal with Nav2's error code (Jazzy): 205 start occupied, 206 goal occupied, 207 timeout,
+208 no valid path. "No path" counts as the expected refusal only with 205, 206 or 208: any other code (timeout, TF,
+goal outside the map, planner fault) is a failure of the set-up, not the planner saying no.
 """
 import argparse
 import math
@@ -42,6 +43,7 @@ from c_common import (Procs, Truth, fixture_values, fixture_yaml, planner_params
                       start_map_server, start_planner, start_static_tf, stats)
 
 CELL_TOL = 0.05
+REFUSALS = (205, 206, 208)      # start occupied, goal occupied, no valid path
 
 
 class Client:
@@ -112,7 +114,8 @@ class Client:
         if r is None:
             return dict(ok=False, why='no result in time', wall_s=wall)
         if r.status != 4:                                        # 4 = SUCCEEDED
-            return dict(ok=False, why=f'aborted (status {r.status})', wall_s=wall)
+            res = r.result
+            return dict(ok=False, why=f'error {res.error_code}: {res.error_msg}', error_code=res.error_code, wall_s=wall)
         pts = [(p.pose.position.x, p.pose.position.y) for p in r.result.path.poses]
         pt = r.result.planning_time.sec + r.result.planning_time.nanosec * 1e-9
         return dict(ok=bool(pts), why='' if pts else 'empty path', path=pts, planning_s=pt, wall_s=wall)
@@ -165,11 +168,12 @@ def judge(case, r, t, part):
     """Returns (ok, line, record)."""
     rec = {k: v for k, v in case.items() if k not in ('start', 'goal')}
     rec.update(start=case['start'], goal=case['goal'], planned=r['ok'], why=r.get('why', ''),
+               error_code=r.get('error_code'),
                planning_ms=round(r['planning_s'] * 1000, 1) if r.get('planning_s') is not None else None)
     exp = case['expect']
     txt = f"{case['id']:22s} {case['world']}/{case['fixture']:7s}"
     if not r['ok']:
-        ok = exp in ('fail', 'fail_or_tolerance', 'record') or (exp == 'record')
+        ok = exp in ('fail', 'fail_or_tolerance', 'record') and r.get('error_code') in REFUSALS
         return ok, f"{'ok  ' if ok else 'FAIL'} {txt} no path ({r['why']}); expected {exp}", rec
     pts = r['path']
     truth_clear = [t.clearance(x, y) for x, y in pts]

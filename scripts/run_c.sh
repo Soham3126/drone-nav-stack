@@ -13,7 +13,7 @@ printf 'test=%s\nlabel=%s\ngit=%s\n' "$ID" "$LABEL" "$GIT" > "$OUT/meta.txt"
 if pgrep -f "map_server|planner_server|lifecycle_manager" >/dev/null; then
   echo "map_server / planner_server already running (another test or the simulation?): stop it first"; exit 1
 fi
-bash -c "source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; export ROS_DOMAIN_ID=\${C_DOMAIN:-42}; \
+bash -c "source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; export ROS_DOMAIN_ID=\${C_DOMAIN:-42}; \
   python3 $REPO/drone_sim/tests/${ID}.py --out $OUT $*" < /dev/null
 RC=$?
 echo "procedure exit code $RC" | tee -a "$OUT/meta.txt"

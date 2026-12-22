@@ -15,7 +15,7 @@ p = psutil.Process(int(sys.argv[1])); p.cpu_percent(None); time.sleep(10)
 print(f"bridge       : CPU {p.cpu_percent(None):5.1f}% of one core")
 PY
 for m in none clock tf both; do
-  bash -c "source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tools/cpu_probe.py --mode $m" 2>/dev/null
+  bash -c "source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; python3 $REPO/drone_sim/tools/cpu_probe.py --mode $m" 2>/dev/null
 done
 } | tee "$OUT/probe.txt"
 "$REPO/scripts/sim_down.sh"

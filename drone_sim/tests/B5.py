@@ -74,7 +74,7 @@ def run(out, world):
         for name, val in (('lookahead_m', look), ('follow_max_cut_m', maxcut)):
             # retried: right after start-up the bridge can answer "undeclared parameter"
             for _ in range(10):
-                r = subprocess.run(['bash', '-c', 'source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/'
+                r = subprocess.run(['bash', '-c', 'source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/'
                                     f'setup.bash; ros2 param set /bridge {name} {val}'],
                                    capture_output=True, text=True, timeout=60)
                 if 'successful' in r.stdout.lower():

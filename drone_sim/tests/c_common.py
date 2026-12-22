@@ -84,7 +84,7 @@ class Procs:
 
     def start(self, name, cmd):
         log = open(os.path.join(self.out, f'{name}.log'), 'w')
-        full = 'source /opt/ros/humble/setup.bash; ' \
+        full = 'source /opt/ros/jazzy/setup.bash; ' \
                '[ -f ~/drone_ws/install/setup.bash ] && source ~/drone_ws/install/setup.bash; exec ' + cmd
         p = subprocess.Popen(['bash', '-c', full], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         self.ps.append((name, p))

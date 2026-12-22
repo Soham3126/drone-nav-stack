@@ -38,7 +38,7 @@ def bridge_pid():
 
 
 def start_bridge(out):
-    cmd = ('source /opt/ros/humble/setup.bash; source $HOME/drone_ws/install/setup.bash; '
+    cmd = ('source /opt/ros/jazzy/setup.bash; source $HOME/drone_ws/install/setup.bash; '
            'exec ros2 run drone_bridge bridge_node --ros-args -r __node:=bridge -p use_sim_time:=true '
            '-p pose_source:=topic -p pose_topic:=/truth/pose -p ground_clearance_m:=0.145')
     log = open(os.path.join(out, 'bridge_restart.log'), 'w')

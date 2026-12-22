@@ -105,7 +105,11 @@ class Iface:
             return None
         r = self._wait(h.get_result_async(), 15.0)
         self.n.plan_wall_ms.append((time.time() - w0) * 1000.0)       # request to answer, wall clock (C7)
-        if r is None or r.status != 4:
+        if r is None:
+            return None
+        if r.status != 4:                                             # Nav2's reason: 205-208, see ComputePathToPose
+            self.log('plan_error', code=r.result.error_code, msg=r.result.error_msg,
+                     goal=[round(float(v), 2) for v in goal])
             return None
         pts = [(p.pose.position.x, p.pose.position.y) for p in r.result.path.poses]
         self.n.plan_ms.append((r.result.planning_time.sec + r.result.planning_time.nanosec * 1e-9) * 1000)

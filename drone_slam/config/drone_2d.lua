@@ -1,7 +1,7 @@
 -- Cartographer 2D, local SLAM only (guidebook 2.5).
--- Humble note: cartographer_ros 2.0.900x requires the key use_pose_extrapolator
--- (missing from the book's listing); true = publish the pose every 5 ms using the
--- IMU-based prediction between scans, which is what the book describes.
+-- use_pose_extrapolator is required by cartographer_ros 2.0.900x (Humble and Jazzy) but missing from the
+-- book's listing; true = publish the pose every 5 ms using the IMU-based prediction between scans, which is what
+-- the book describes.
 include "map_builder.lua"
 include "trajectory_builder.lua"
 
